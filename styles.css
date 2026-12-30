@@ -1,0 +1,886 @@
+/* Telecom Churn Analytics — Clean Enterprise White & Blue Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-app: #f4f7fb;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-blue-soft: #eff6ff;
+    --bg-blue-hover: #dbeafe;
+
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --border-blue: #bfdbfe;
+
+    --blue-900: #1e3a8a;
+    --blue-800: #1e40af;
+    --blue-700: #1d4ed8;
+    --blue-600: #2563eb;
+    --blue-500: #3b82f6;
+    --blue-100: #dbeafe;
+    --blue-50: #eff6ff;
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+
+    --risk-high-text: #b91c1c;
+    --risk-high-bg: #fef2f2;
+    --risk-high-border: #fecaca;
+    --risk-high-bar: #dc2626;
+
+    --risk-mod-text: #b45309;
+    --risk-mod-bg: #fffbeb;
+    --risk-mod-border: #fde68a;
+    --risk-mod-bar: #d97706;
+
+    --risk-low-text: #047857;
+    --risk-low-bg: #ecfdf5;
+    --risk-low-border: #a7f3d0;
+    --risk-low-bar: #059669;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+/* Base typography & light canvas */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-primary);
+}
+
+.stApp {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+}
+
+/* Minimal top bar */
+header[data-testid="stHeader"] {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid var(--border);
+}
+
+#MainMenu, footer, [data-testid="stDecoration"] {
+    visibility: hidden;
+    display: none;
+}
+
+.main .block-container {
+    padding-top: 1.4rem;
+    padding-bottom: 2.25rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1360px;
+}
+
+/* Compact scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Force crisp dark text on standard Streamlit markdown/elements */
+.stMarkdown, .stText, p, li, span {
+    color: var(--text-secondary);
+}
+
+h1, h2, h3, h4 {
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+code {
+    background: #f1f5f9 !important;
+    color: #1e40af !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.82em;
+}
+
+/* Sidebar — Crisp Executive Royal-Blue Panel */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0d234d 0%, #133166 56%, #183f82 100%);
+    border-right: 1px solid #1e4280;
+    box-shadow: 4px 0 18px rgba(15, 23, 42, 0.12);
+}
+
+section[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Override global dark text inside the blue sidebar */
+section[data-testid="stSidebar"] .stMarkdown,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span {
+    color: #dbeafe;
+}
+
+section[data-testid="stSidebar"] code {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #eff6ff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Collapse sidebar toggle arrow on desktop hover */
+section[data-testid="stSidebar"] button[kind="headerNoPadding"] {
+    color: #e2e8f0 !important;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0.25rem 0.25rem 1.05rem 0.25rem;
+    margin-bottom: 1.05rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.22);
+}
+
+.brand-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+.brand-sub {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #93c5fd !important;
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+}
+
+.sidebar-section-label {
+    font-size: 0.67rem;
+    font-weight: 700;
+    color: #93c5fd !important;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin: 0.25rem 0 0.5rem 0.35rem;
+}
+
+/* Sidebar navigation items with crisp monochrome SVG icons */
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 5px;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    background: transparent;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    border-radius: 8px;
+    padding: 0.58rem 0.78rem !important;
+    margin: 0 !important;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    display: flex;
+    align-items: center;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.10) 100%);
+    border-color: rgba(255, 255, 255, 0.22);
+    border-left: 3px solid #ffffff;
+    box-shadow: 0 2px 10px rgba(2, 6, 23, 0.18);
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label p {
+    font-size: 0.87rem !important;
+    font-weight: 500 !important;
+    color: #dbeafe !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Crisp Lucide-style icons per nav item */
+section[data-testid="stSidebar"] div[role="radiogroup"] > label p::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    flex-shrink: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+    opacity: 0.85;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p::before {
+    opacity: 1;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(1) p::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E");
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2) p::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 8v4l3 2'/%3E%3C/svg%3E");
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(3) p::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='M7 15l4-4 4 3 5-6'/%3E%3C/svg%3E");
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(4) p::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {
+    display: none;
+}
+
+/* Sidebar status & latest score cards */
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    margin: 1.05rem 0;
+}
+
+.sidebar-box {
+    padding: 0.85rem 0.92rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 9px;
+}
+
+.sidebar-box-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #ffffff !important;
+    margin-bottom: 0.3rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.sidebar-box-text {
+    font-size: 0.73rem;
+    color: #bfdbfe !important;
+    line-height: 1.5;
+}
+
+.sidebar-latest {
+    margin-top: 0.75rem;
+    padding: 0.92rem 0.95rem;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.20);
+}
+
+.sidebar-latest-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar-latest-label {
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1d4ed8 !important;
+}
+
+.sidebar-latest-val {
+    font-size: 1.42rem;
+    font-weight: 700;
+    color: #0f172a !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.sidebar-progress-track {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.45rem 0 0.4rem 0;
+}
+
+.sidebar-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.sidebar-latest-sub {
+    font-size: 0.73rem;
+    color: #475569 !important;
+    line-height: 1.35;
+}
+
+.sidebar-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 0.75rem;
+}
+
+.sidebar-meta-tile {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 0.55rem 0.65rem;
+}
+
+.sidebar-meta-k {
+    font-size: 0.64rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #93c5fd !important;
+}
+
+.sidebar-meta-v {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+}
+
+.sidebar-footer {
+    margin-top: 1.15rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.7rem;
+    color: #93c5fd !important;
+    text-align: center;
+    letter-spacing: 0.02em;
+}
+
+/* Clean compact page header */
+.page-header {
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin: 0 0 0.2rem 0;
+    line-height: 1.25;
+}
+
+.page-subtitle {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* Metric cards */
+.kpi-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--kpi-accent, #2563eb);
+    border-radius: var(--radius-lg);
+    padding: 0.95rem 1.1rem;
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+}
+
+.kpi-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.01em;
+}
+
+.kpi-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.38rem;
+}
+
+.kpi-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+
+/* Compact status badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.badge-blue {
+    color: var(--blue-700);
+    background-color: var(--blue-50);
+    border: 1px solid var(--border-blue);
+}
+
+.badge-green {
+    color: var(--risk-low-text);
+    background-color: var(--risk-low-bg);
+    border: 1px solid var(--risk-low-border);
+}
+
+.badge-amber {
+    color: var(--risk-mod-text);
+    background-color: var(--risk-mod-bg);
+    border: 1px solid var(--risk-mod-border);
+}
+
+.badge-red {
+    color: var(--risk-high-text);
+    background-color: var(--risk-high-bg);
+    border: 1px solid var(--risk-high-border);
+}
+
+.badge-slate {
+    color: var(--text-secondary);
+    background-color: #f1f5f9;
+    border: 1px solid var(--border);
+}
+
+/* Card headers */
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 0.7rem;
+}
+
+.card-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.card-subtitle {
+    font-size: 0.79rem;
+    color: var(--text-muted);
+    margin: 0.12rem 0 0 0;
+    line-height: 1.4;
+}
+
+/* Streamlit bordered containers as crisp white cards */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 0.35rem 0.5rem !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+/* Forms */
+[data-testid="stForm"] {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow-card);
+}
+
+label[data-testid="stWidgetLabel"] p {
+    font-size: 0.83rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div,
+div[data-baseweb="textarea"] > div {
+    background-color: #ffffff !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+    box-shadow: none !important;
+}
+
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within,
+div[data-baseweb="textarea"] > div:focus-within {
+    border-color: var(--blue-600) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+div[data-baseweb="input"] input,
+div[data-baseweb="select"] span,
+div[data-baseweb="textarea"] textarea {
+    color: var(--text-primary) !important;
+}
+
+/* Select dropdown popover */
+ul[role="listbox"] {
+    background-color: #ffffff !important;
+    border: 1px solid var(--border) !important;
+}
+
+ul[role="listbox"] li {
+    color: var(--text-primary) !important;
+}
+
+ul[role="listbox"] li:hover,
+ul[role="listbox"] li[aria-selected="true"] {
+    background-color: var(--blue-50) !important;
+    color: var(--blue-800) !important;
+}
+
+/* Number input +/- buttons */
+div[data-testid="stNumberInput"] button {
+    background-color: var(--bg-subtle) !important;
+    color: var(--text-secondary) !important;
+    border-left: 1px solid var(--border) !important;
+}
+div[data-testid="stNumberInput"] button:hover {
+    background-color: var(--blue-50) !important;
+    color: var(--blue-700) !important;
+}
+
+/* Slider styling */
+div[data-testid="stSlider"] div[role="slider"] {
+    background-color: var(--blue-600) !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35) !important;
+}
+
+/* Buttons */
+.stButton > button,
+.stDownloadButton > button,
+div[data-testid="stFormSubmitButton"] > button {
+    border-radius: var(--radius-sm) !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    padding: 0.48rem 0.95rem !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.stButton > button[kind="primary"],
+div[data-testid="stFormSubmitButton"] > button[kind="primary"],
+div[data-testid="stFormSubmitButton"] > button {
+    background-color: var(--blue-600) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--blue-700) !important;
+}
+
+.stButton > button[kind="primary"] p,
+div[data-testid="stFormSubmitButton"] > button p {
+    color: #ffffff !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+div[data-testid="stFormSubmitButton"] > button:hover {
+    background-color: var(--blue-700) !important;
+    border-color: var(--blue-800) !important;
+}
+
+.stButton > button[kind="secondary"],
+.stDownloadButton > button {
+    background-color: #ffffff !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-strong) !important;
+}
+
+.stButton > button[kind="secondary"] p,
+.stDownloadButton > button p {
+    color: var(--text-primary) !important;
+}
+
+.stButton > button[kind="secondary"]:hover,
+.stDownloadButton > button:hover {
+    background-color: var(--blue-50) !important;
+    border-color: var(--blue-500) !important;
+    color: var(--blue-800) !important;
+}
+
+.stButton > button[kind="secondary"]:hover p,
+.stDownloadButton > button:hover p {
+    color: var(--blue-800) !important;
+}
+
+/* Verdict panel */
+.verdict-panel {
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.verdict-high {
+    border-left: 4px solid var(--risk-high-bar);
+    background-color: #fffafa;
+}
+
+.verdict-moderate {
+    border-left: 4px solid var(--risk-mod-bar);
+    background-color: #fffdf7;
+}
+
+.verdict-low {
+    border-left: 4px solid var(--risk-low-bar);
+    background-color: #f7fdfa;
+}
+
+.verdict-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.verdict-title {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin: 0 0 0.28rem 0;
+}
+
+.verdict-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.48;
+    margin: 0;
+}
+
+/* Flat ring gauge container */
+.gauge-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0;
+}
+
+/* Key-value data grid */
+.kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.kv-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.kv-item {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.8rem;
+}
+
+.kv-key {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 0.18rem;
+}
+
+.kv-val {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Inline comparison bars inside Prediction page */
+.mini-bar-row {
+    margin-bottom: 0.62rem;
+}
+.mini-bar-row:last-child {
+    margin-bottom: 0;
+}
+.mini-bar-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 0.22rem;
+}
+.mini-bar-label {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+.mini-bar-val {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+.mini-bar-track {
+    width: 100%;
+    height: 7px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.mini-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+/* Action list items */
+.action-item {
+    padding: 0.68rem 0.85rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--bar-color, #2563eb);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-subtle);
+    margin-bottom: 0.55rem;
+}
+.action-item:last-child {
+    margin-bottom: 0;
+}
+.action-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.12rem 0;
+}
+.action-body {
+    font-size: 0.79rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* Feature vector table */
+.vector-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.81rem;
+}
+.vector-row:last-child {
+    border-bottom: none;
+}
+.vector-key {
+    color: var(--blue-800);
+    font-weight: 500;
+}
+.vector-val {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Subtle note banner */
+.info-note {
+    padding: 0.6rem 0.82rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-blue-soft);
+    border: 1px solid var(--border-blue);
+    color: var(--blue-900);
+    font-size: 0.79rem;
+    line-height: 1.45;
+    margin-top: 0.6rem;
+}
+
+/* Expander */
+[data-testid="stExpander"] {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+[data-testid="stExpander"] summary p {
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+}
+
+/* Dataframe */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .main .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 1rem;
+    }
+    .kv-grid, .kv-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .kpi-value {
+        font-size: 1.4rem;
+    }
+}
